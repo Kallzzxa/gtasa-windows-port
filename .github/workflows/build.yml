@@ -16,7 +16,10 @@ jobs:
         with:
           msystem: MINGW32
           update: true
-          install: mingw-w64-i686-gcc patch
+          # cmake/ninja/python come from MSYS2 too: the runner's CMake
+          # and Ninja are NOT on PATH inside the msys2 shell, so the
+          # previous run failed with "cmake: command not found" (127).
+          install: mingw-w64-i686-gcc mingw-w64-i686-cmake ninja python patch
 
       # NOTE: do NOT run port/windows/build.ps1 here — it hardcodes the
       # local MSYS2 path C:\msys64, but setup-msys2 installs to the

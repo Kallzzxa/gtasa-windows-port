@@ -1,0 +1,14 @@
+--- a/hud.cpp
++++ b/hud.cpp
+@@ -1525,11 +1525,6 @@
+ 
+     DrawHelpText();
+ 
+-    if (CWidgetButtonSkipCutscene *pWidgetButtonSkipCutscene =
+-            (CWidgetButtonSkipCutscene *)CTouchInterface::GetWidget(CTouchInterface::WIDGET_SKIP_CUTSCENE))
+-    {
+-        pWidgetButtonSkipCutscene->RenderExplicitly();
+-    }
+ 
+     if (!CTheScripts::bDrawSubtitlesBeforeFade)
+         DrawSubtitles();

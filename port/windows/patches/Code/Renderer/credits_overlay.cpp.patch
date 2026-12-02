@@ -1,0 +1,14 @@
+--- a/credits_overlay.cpp
++++ b/credits_overlay.cpp
+@@ -782,11 +782,6 @@
+     if (TheCamera.m_WideScreenOn)
+         TheCamera.DrawBordersForWideScreen();
+     // the original's block is declared at TouchInterface.h:524, a macro there (its name unconfirmed)
+-    if (CWidgetButtonSkipCutscene *pWidgetButtonSkipCutscene =
+-            (CWidgetButtonSkipCutscene *)CTouchInterface::GetWidget(CTouchInterface::WIDGET_SKIP_CUTSCENE))
+-    {
+-        pWidgetButtonSkipCutscene->RenderExplicitly();
+-    }
+     // done once the last line has scrolled off the top
+     if (RsGlobal.screenHeight + PixelsDown - PixelsScrolled < CREDITS_END_MARGIN)
+         bCreditsGoing = false;

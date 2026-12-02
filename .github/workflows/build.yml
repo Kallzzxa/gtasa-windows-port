@@ -18,9 +18,17 @@ jobs:
           update: true
           install: mingw-w64-i686-gcc patch
 
+      # NOTE: do NOT run port/windows/build.ps1 here — it hardcodes the
+      # local MSYS2 path C:\msys64, but setup-msys2 installs to the
+      # runner temp dir, so CMake fell back to the runner's 64-bit
+      # C:\mingw64 gcc (pointer->int precision errors). The msys2 shell
+      # puts the MINGW32 (i686) toolchain first on PATH instead.
       - name: Build
-        shell: pwsh
-        run: .\port\windows\build.ps1
+        shell: msys2 {0}
+        run: |
+          cmake -S port/windows -B build/windows -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+          ninja -C build/windows
+          echo "Build complete: build/windows/gtasa.exe"
 
       - name: Package exe + DLLs
         shell: pwsh

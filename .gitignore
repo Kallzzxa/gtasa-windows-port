@@ -6,7 +6,7 @@ devenv.local.nix
 *.apk
 *.obb
 data/
-lib/
+/lib/
 
 # build outputs
 build/

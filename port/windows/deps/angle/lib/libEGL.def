@@ -1,0 +1,3 @@
+LIBRARY libEGL.dll
+EXPORTS
+eglGetProcAddress@4
